@@ -1,0 +1,24 @@
+# When a review bot (Codex, Amazon Q, CodeRabbit) reviews a pull request, Claude fixes or justifies each open thread
+# those bots opened and resolves it. The logic lives in lfofelipe2-ux/fluxo-padrao (codex-followup.yml).
+# Repo variables (optional): FLUXO_CODEX_FOLLOWUP=false turns it off; FLUXO_RUNNER or CLAUDE_RUNNER (JSON list);
+# FLUXO_CHECK_COMMAND (simple command Claude must run green before each push).
+# Managed by lfofelipe2-ux/claude-github-setup: edit the template there, not here.
+name: codex-followup
+on:
+  pull_request_review:
+    types: [submitted]
+jobs:
+  codex-followup:
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: write
+    uses: lfofelipe2-ux/fluxo-padrao/.github/workflows/codex-followup.yml@feat/reusable-gates
+    with:
+      enabled: ${{ vars.FLUXO_CODEX_FOLLOWUP != 'false' }}
+      runner: ${{ vars.FLUXO_RUNNER || vars.CLAUDE_RUNNER || '["ubuntu-latest"]' }}
+      check_command: ${{ vars.FLUXO_CHECK_COMMAND }}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
