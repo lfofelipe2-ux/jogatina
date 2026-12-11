@@ -15,7 +15,7 @@ jobs:
       issues: write
       id-token: write
       actions: write
-    uses: lfofelipe2-ux/fluxo-padrao/.github/workflows/codex-followup.yml@feat/reusable-gates
+    uses: lfofelipe2-ux/fluxo-padrao/.github/workflows/codex-followup.yml@main
     with:
       enabled: ${{ vars.FLUXO_CODEX_FOLLOWUP != 'false' }}
       runner: ${{ vars.FLUXO_RUNNER || vars.CLAUDE_RUNNER || '["ubuntu-latest"]' }}
